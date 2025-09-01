@@ -23,7 +23,7 @@ static inline void add_chars(bool arr[], ...) {
 
 #define alphabet_init(alphabet, ...) add_chars((alphabet)->contains, __VA_ARGS__, '\0' );
 
-bool contains(alphabet_t *a, char ch) {
+static inline bool contains(alphabet_t *a, char ch) {
     return a->contains[(int)ch];
 }
 
