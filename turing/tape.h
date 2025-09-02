@@ -3,8 +3,8 @@
 
 #include <assert.h>
 
-#include "alphabet.h"
-#include "arena.h"
+#include "../alphabet.h"
+#include "../arena.h"
 
 typedef struct node {
     char ch;
@@ -32,5 +32,6 @@ bool tape_move_right(tape_t *tape, struct arena *arena);
 bool tape_move_left(tape_t *tape, struct arena *arena);
 char tape_peek_cur(tape_t *tape);
 void tape_set_cur(tape_t *tape, char ch);
+bool tape_symbols_in_alphabet(tape_t *tape);
 
 #endif //  __TAPE_H__

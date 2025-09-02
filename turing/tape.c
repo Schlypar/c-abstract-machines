@@ -107,4 +107,18 @@ char tape_peek_cur(tape_t *tape) {
 void tape_set_cur(tape_t *tape, char ch) {
     tape->cur->ch = ch;
 }
+
+bool tape_symbols_in_alphabet(tape_t *tape) {
+    if (!tape) return false;
+    if (!tape->list) return false;
+
+    node_t *cur = tape->list->head;
+    if (!cur) return false;
+    do {
+        if (cur->ch != '\0' && !alphabet_contains(&tape->alphabet, cur->ch)) return false;
+        cur = cur->next;
+    } while (cur->next);
+
+    return true;
+}
 /// TAPE_IMPL END ==============================================

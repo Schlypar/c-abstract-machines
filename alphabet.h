@@ -21,9 +21,20 @@ static inline void add_chars(bool arr[], ...) {
     return;
 }
 
-#define alphabet_init(alphabet, ...) add_chars((alphabet)->contains, __VA_ARGS__, '\0' );
+#define alphabet_init_va(alphabet, ...) add_chars((alphabet)->contains, __VA_ARGS__, '\0' );
 
-static inline bool contains(alphabet_t *a, char ch) {
+static inline bool alphabet_init(alphabet_t *alphabet, const char* chars) {
+    if (!alphabet) return false;
+    if (!chars) return false;
+
+    for (char *ch = (char*)chars; *ch != '\0'; ch++) {
+        alphabet->contains[(int)*ch] = true;
+    }
+
+    return true;
+}
+
+static inline bool alphabet_contains(alphabet_t *a, char ch) {
     return a->contains[(int)ch];
 }
 
