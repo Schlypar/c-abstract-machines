@@ -1,23 +1,30 @@
 #include <stdio.h>
 
-#include "alphabet.h"
-
-typedef bool (*step_t)();
-typedef struct {
-    step_t step_fn;
-} Machine;
-
-bool make_step() {
-    return true;
-}
+#define __RWLOCK_IMPL__
+#include "tape.h"
 
 int main(void) {
+    struct arena *arena = arena_create();
+    tape_t tape = {0};
     alphabet_t a = {0};
     alphabet_init(&a, 'a', 'b', 'c')
+    tape_init(&tape, arena, a);
 
-    printf("%d\n", contains(&a, 'a'));
-    printf("%d\n", contains(&a, 'b'));
-    printf("%d\n", contains(&a, 'c'));
+    printf("list ptr: %p\n cur ptr: %p\n", tape.list, tape.cur);
+    assert(tape.cur->next == NULL);
 
+    for (int i = 0; i < 10; i++) {
+        if (!tape_move_right(&tape, arena)) return 1;
+    }
+    for (int i = 0; i < 10; i++) {
+        tape_set_cur(&tape, (char)i);
+        if (!tape_move_left(&tape, arena)) return 1;
+    }
+    for (int i = 0; i < 10; i++) {
+        if (!tape_move_right(&tape, arena)) return 1;
+        printf("%c\n", tape_peek_cur(&tape));
+    }
+
+    arena_destroy(arena);
     return 0;
 }
