@@ -2,12 +2,11 @@
 
 #include <string.h>
 
-bool tape_init(tape_t *tape, struct arena *arena, alphabet_t alphabet) {
+bool tape_init(tape_t *tape, struct arena *arena) {
     if (!tape) return false;
     if (!arena) return false;
 
     tape->list = (list_t *)arena_alloc(arena, sizeof(list_t));
-    memcpy(tape->alphabet.contains, alphabet.contains, sizeof(alphabet.contains));
     list_init(tape->list);
     list_append(tape->list, arena, '\0');
     assert(tape->list->head != NULL);
@@ -48,18 +47,4 @@ char tape_peek_cur(tape_t *tape) {
 
 void tape_set_cur(tape_t *tape, char ch) {
     tape->cur->ch = ch;
-}
-
-bool tape_symbols_in_alphabet(tape_t *tape) {
-    if (!tape) return false;
-    if (!tape->list) return false;
-
-    node_t *cur = tape->list->head;
-    if (!cur) return false;
-    do {
-        if (cur->ch != '\0' && !alphabet_contains(&tape->alphabet, cur->ch)) return false;
-        cur = cur->next;
-    } while (cur->next);
-
-    return true;
 }
