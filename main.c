@@ -1,7 +1,10 @@
 #include <stdio.h>
+#include <stdbool.h>
+
+#include "arena.h"
 
 #define __RWLOCK_IMPL__
-#include "tape.h"
+#include "turing/tape.h"
 
 int main(void) {
     struct arena *arena = arena_create();

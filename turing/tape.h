@@ -2,24 +2,11 @@
 #define __TAPE_H__
 
 #include <assert.h>
+#include <stdbool.h>
 
 #include "../alphabet.h"
 #include "../arena.h"
-
-typedef struct node {
-    char ch;
-    struct node *next;
-    struct node *prev;
-} node_t;
-
-typedef struct list {
-    node_t *head;
-    node_t *tail;
-} list_t;
-
-bool list_init(list_t *l);
-bool list_append(list_t *l, struct arena *arena, char ch);
-bool list_prepend(list_t *l, struct arena *arena, char ch);
+#include "../list.h"
 
 typedef struct tape {
     alphabet_t alphabet;
