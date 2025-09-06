@@ -23,6 +23,13 @@ typedef struct turing_state {
     int index;
 } turing_state_t;
 
+typedef enum turing_machine_action {
+    LEFT = 0,
+    RIGHT,
+    HALT,
+    ERROR
+} turing_machine_action_t;
+
 /*
 * Представляет структуру правила Тьюринг машины, вида
 *  Ai ai -> Bi bi Di
@@ -60,7 +67,7 @@ typedef struct turing_rule {
     *
     * Di: head_action = 'di', где di принадлежит множеству {L, R, H, O}
     * */
-    char head_action;
+    turing_machine_action_t head_action;
 } turing_rule_t;
 
 turing_rule_t turing_rule_from_string(const char *in);

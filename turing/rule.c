@@ -41,7 +41,23 @@ turing_rule_t turing_rule_from_string(const char *in) {
     it++;
 
     if (*it == ' ') it++;
-    result.head_action = *it;
+    switch (*it) {
+        case 'L':
+        case 'l':
+            result.head_action = LEFT;
+            break;
+        case 'R':
+        case 'r':
+            result.head_action = RIGHT;
+            break;
+        case 'H':
+        case 'h':
+            result.head_action = HALT;
+            break;
+        default:
+            result.head_action = ERROR;
+            break;
+    }
     it++;
 
     if (*it != '\0') {

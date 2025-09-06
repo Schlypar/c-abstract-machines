@@ -14,6 +14,7 @@ typedef struct tape {
 } tape_t;
 
 bool tape_init(tape_t *tape, struct arena *arena);
+bool tape_fill(tape_t *tape, struct arena *arena, const char *in);
 bool tape_move_right(tape_t *tape, struct arena *arena);
 bool tape_move_left(tape_t *tape, struct arena *arena);
 char tape_peek_cur(tape_t *tape);

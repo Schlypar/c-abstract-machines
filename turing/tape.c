@@ -1,5 +1,6 @@
 #include "tape.h"
 
+#include <stdbool.h>
 #include <string.h>
 
 bool tape_init(tape_t *tape, struct arena *arena) {
@@ -11,6 +12,20 @@ bool tape_init(tape_t *tape, struct arena *arena) {
     list_append(tape->list, arena, '\0');
     assert(tape->list->head != NULL);
     tape->cur = tape->list->head;
+
+    return true;
+}
+
+bool tape_fill(tape_t *tape, struct arena *arena, const char *in) {
+    if (!tape) return false;
+    if (!arena) return false;
+    if (!in) return false;
+    if (strlen(in) == 0) return true;
+
+    tape->list->head->ch = *in;
+    for (const char *it = in + 1; *it != '\0'; it++) {
+        if(!list_append(tape->list, arena, *it)) return false;
+    }
 
     return true;
 }
