@@ -1,20 +1,22 @@
 #include "rule.h"
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 turing_rule_t turing_rule_from_string(const char *in) {
     turing_rule_t result = {0};
     const char* it = in;
 
-    result.state[0] = *it;
+    result.state.symbol = *it;
     it++;
     if (*it != ' ' && isdigit(*it)) {
-        result.state[1] = *it;
-        result.state[2] = '\0';
+        char *endptr = (char *)it + 1;
+        result.state.index = strtol(it, &endptr, 10);
         it++;
     } else {
-        result.state[1] = '\0';
+        result.state.index = -1;
     }
+
     while (*it != '\0' && *it == ' ') it++;
     result.scanned = *it;
     it++;
@@ -22,15 +24,18 @@ turing_rule_t turing_rule_from_string(const char *in) {
     if (*it == '-') it++;
     if (*it == '>') it++;
     while (*it != '\0' && *it == ' ') it++;
-    result.new_state[0] = *it;
+
+    result.new_state.symbol = *it;
     it++;
+
     if (*it != ' ' && isdigit(*it)) {
-        result.new_state[1] = *it;
-        result.new_state[2] = '\0';
+        char *endptr = (char *)it + 1;
+        result.new_state.index = strtol(it, &endptr, 10);
         it++;
     } else {
-        result.new_state[1] = '\0';
+        result.new_state.index = -1;
     }
+
     while (*it != '\0' && *it == ' ') it++;
     result.new_cur = *it;
     it++;
@@ -56,12 +61,14 @@ bool turing_ruleset_init(turing_ruleset_t *rs, turing_rule_t *rules, size_t rule
     return true;
 }
 
-const turing_rule_t* turing_ruleset_get_rule(turing_ruleset_t *rs, char state[3], char scanned) {
+const turing_rule_t* turing_ruleset_get_rule(turing_ruleset_t *rs, turing_state_t state, char scanned) {
     if (!rs) return NULL;
 
     for (size_t i = 0; i < rs->count; i++) {
         turing_rule_t rule = rs->rules[i];
-        if (rule.state == state && rule.scanned == scanned) {
+        if (rule.state.symbol == state.symbol
+            && rule.state.index == state.index
+            && rule.scanned == scanned) {
             return &rs->rules[i];
         }
     }

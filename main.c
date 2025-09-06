@@ -14,11 +14,13 @@ int main(void) {
     (void)alphabet_init(&a, "abc");
     tape_init(&tape, arena);
 
-    turing_rule_t rule = turing_rule_from_string("q1bq2ar");
-    printf("state: %s\nscanned: %c\nnew state: %s\nnew cur: %c\nhead action: %c\n",
-                                                                        rule.state,
+    turing_rule_t rule = turing_rule_from_string("qb -> qar");
+    printf("state: %c%d\nscanned: %c\nnew state: %c%d\nnew cur: %c\nhead action: %c\n",
+                                                                        rule.state.symbol,
+                                                                        rule.state.index,
                                                                         rule.scanned,
-                                                                        rule.new_state,
+                                                                        rule.new_state.symbol,
+                                                                        rule.new_state.index,
                                                                         rule.new_cur,
                                                                         rule.head_action);
 
