@@ -15,11 +15,18 @@ int turingm_init(struct arena *a,
     }
     for (size_t i = 0; !error && i < rs->count; i++)
     {
-        error = alphabet_contains(ra, rs->rules[i].scanned);
+        error = !alphabet_contains(ra, rs->rules[i].scanned);
     }
-    for (node_t *node = t->list->head; !error && node; node = node->next)
+    if (t->list && t->list->head && !error)
     {
-        error = alphabet_contains(ta, node->ch);
+        for (node_t *node = t->list->head; !error && node; node = node->next)
+        {
+            error = !alphabet_contains(ta, node->ch);
+        }
+    }
+    else
+    {
+        error = true;
     }
     if (!error)
     {
@@ -56,6 +63,7 @@ bool turingm_step(turing_machine_t *m, bool *error)
         tape_peek_cur(m->tape));
     if (!rule)
     {
+        printf("No rule for state %s and symbol %c\n", m->state, tape_peek_cur(m->tape));
         end_step = true;
         *error = true;
     }
